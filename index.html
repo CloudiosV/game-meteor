@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meteor Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="container">
+        <canvas id="board"></canvas>
+        <input type="text" id="name" placeholder="Enter Your Name">
+        <button id="submit" onclick="submitButton()" disabled>Sumbit</button>
+
+        <div id="container-player">
+            <div id="player">
+                <img src="assets/Player 1.png" onclick="chooseCharacter(1)">
+                <img src="assets/Player 2.png" onclick="chooseCharacter(2)">
+                <img src="assets/Player 3.png" onclick="chooseCharacter(3)">
+                <img src="assets/Player 4.png" onclick="chooseCharacter(4)" style="margin-right: 0;">
+            </div>
+            <button id="random-player" onclick="randomCharacter()">Random</button>
+        </div>
+
+        <div id="container-background">
+            <div id="background">
+                <img src="assets/Background 1.jpeg" onclick="chooseBackground(1)">
+                <img src="assets/Background 2.png" onclick="chooseBackground(2)">
+                <img src="assets/Background 3.jpg" onclick="chooseBackground(3)">
+                <img src="assets/Background 4.jpg" onclick="chooseBackground(4)" style="margin-right: 0;">
+            </div>
+            <button id="random-background" onclick="randomBackground()">Random</button>
+        </div>
+
+        <select id="level" onchange="mode(this.value)">
+            <option disabled selected>Level</option>
+            <option value="1">Easy</option>
+            <option value="2">Medium</option>
+            <option value="3">Hard</option>
+        </select>
+
+        <button id="play-game" onclick="submitMode()" disabled>Play</button>
+    </div>
+
+    <div id="game-over">
+        <button onclick="saveScore()" style="margin-right: 15px;">Save Score</button>
+        <button onclick="restart()">Restart</button>
+    </div>
+
+    <div id="container-leaderboard">
+        <div id="leaderboard">
+            <h1 style="font-size: 20px; text-align: center;">LEADERBOARD</h1>
+            <select id="sort" onchange="sortBy(this.value)">
+                <option value="1">Sort By Score</option>
+                <option value="2">Sort By Name</option>
+            </select>
+            <div id="player-list">
+                <div style="display: flex; justify-content: space-around; width: 100%;">
+                    <div>
+                        <p>Cloudio</p>
+                        <p>Score : 30</p>
+                    </div>
+                    <button>Detail</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
